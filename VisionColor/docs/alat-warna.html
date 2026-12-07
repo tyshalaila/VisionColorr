@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alat warna — VisionColor</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body data-layout="inner" data-page="alat" id="top">
+  <main class="page-main" id="main">
+    <header class="page-head">
+      <span class="badge muted">Dihitung di server dengan CIELAB</span>
+      <h1 class="page-title">Alat <span class="accent">warna</span></h1>
+      <p class="page-lead">Cek nilai warna di berbagai ruang warna, lalu bandingkan dua warna dan lihat apakah keduanya jadi sulit dibedakan pada simulasi buta warna.</p>
+    </header>
+    <div class="tabs" role="tablist" data-tabs aria-label="Alat warna">
+      <button role="tab" data-tab="picker" aria-selected="true">Color picker</button>
+      <button role="tab" data-tab="compare">Bandingkan warna</button>
+    </div>
+    <div style="margin-top:28px">
+      <section data-panel="picker">
+        <div class="grid g2">
+          <div class="panel picker"><h3>Pilih warna</h3>
+            <div class="picker-row"><input type="color" class="color-input" id="pk" value="#d2824a" aria-label="Pilih warna"><div class="field" style="flex:1"><label for="pkHex">Kode hex</label><input class="input" id="pkHex" value="#d2824a" maxlength="7" spellcheck="false"></div>
+              <button class="button button-ghost button-sm" id="eye" hidden>Pipet layar</button></div>
+            <div class="swatch" id="pkSwatch" style="background:#d2824a"></div>
+            <div class="chips" id="presets" aria-label="Warna contoh"></div></div>
+          <div class="panel"><h3>Nilai warna</h3><div class="readout" id="pkRead" style="margin-top:14px"></div>
+            <h3 style="margin-top:24px">Terlihat seperti ini pada simulasi</h3><div class="grid g2" id="pkSim" style="margin-top:12px;gap:12px"></div></div>
+        </div>
+      </section>
+      <section data-panel="compare" hidden>
+        <div class="grid g2">
+          <div class="panel"><h3>Dua warna</h3>
+            <div class="grid g2" style="margin-top:14px">
+              <div class="field"><label for="ca">Warna A</label><div class="picker-row"><input type="color" class="color-input" id="ca" value="#d2824a"><input class="input" id="caHex" value="#d2824a" maxlength="7"></div></div>
+              <div class="field"><label for="cb">Warna B</label><div class="picker-row"><input type="color" class="color-input" id="cb" value="#8aa65c"><input class="input" id="cbHex" value="#8aa65c" maxlength="7"></div></div></div>
+            <div class="grid g2" style="margin-top:16px;gap:12px"><div class="swatch" id="sa"></div><div class="swatch" id="sb"></div></div>
+            <div class="chips" id="pairs" style="margin-top:16px" aria-label="Pasangan contoh"></div>
+            <div class="btn-row" style="margin-top:16px"><button class="button button-ghost button-sm" id="swap">Tukar A dan B</button></div></div>
+          <div class="panel panel--tint"><h3>Selisih warna (ΔE)</h3><div class="big-de" id="de" style="margin-top:10px">–</div><p id="deText" style="margin-top:8px"></p>
+            <div class="readout" id="deAll" style="margin-top:14px"></div>
+            <p class="panel-sub" style="margin-top:12px">CIEDE2000 paling mendekati persepsi manusia. CIE76 dan CIE94 ditampilkan sebagai pembanding.</p></div>
+        </div>
+        <section class="panel block" style="margin-top:22px"><h3>Setelah simulasi</h3><p class="panel-sub">Jika ΔE00 turun di bawah 6, keduanya dianggap membingungkan menurut model (acuan edukatif, bukan standar klinis).</p>
+          <div class="grid g4" id="cmpSim" style="margin-top:14px"></div></section>
+      </section>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/alat-warna.js"></script>
+</body>
+</html>

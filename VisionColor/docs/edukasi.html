@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edukasi buta warna: jenis, penyebab, simulasi, dan FAQ.">
+  <title>Edukasi &amp; simulasi — VisionColor</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body data-layout="inner" data-page="edukasi" id="top">
+  <main class="page-main" id="main">
+    <header class="page-head">
+      <span class="badge muted">Edukasi</span>
+      <h1 class="page-title">Memahami <span class="accent">buta warna</span></h1>
+      <p class="page-lead">Buta warna atau defisiensi penglihatan warna adalah keterbatasan membedakan warna tertentu akibat perbedaan fungsi sel kerucut di retina. Kondisi ini tidak selalu berarti hanya melihat hitam dan putih.</p>
+    </header>
+
+    <section class="panel" id="simulator">
+      <h2 class="block-title">Simulasi: normal vs buta warna</h2>
+      <p class="block-lead">Geser pembatas. Kiri adalah gambar asli, kanan adalah simulasi. Atur tingkat keparahan untuk membayangkan tipe anomali (misalnya deuteranomali).</p>
+      <div class="chips" id="simModes" style="margin:18px 0" role="group" aria-label="Jenis simulasi"></div>
+      <div class="sim-stage" id="simStage"><canvas id="cBase" width="800" height="500" aria-label="Gambar contoh taman berwarna"></canvas><div class="sim-top"><canvas id="cSim" width="800" height="500" aria-hidden="true"></canvas></div>
+        <span class="sim-tag l">Normal</span><span class="sim-tag r" id="simTag">Deuteranopia</span><div class="sim-divider"></div>
+        <button class="sim-handle" id="simHandle" role="slider" aria-label="Pembanding normal dan simulasi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">↔</button></div>
+      <div class="grid g2" style="margin-top:18px;align-items:end">
+        <div class="field"><label for="sev">Tingkat keparahan: <span id="sevOut">100%</span></label><input type="range" id="sev" min="0" max="100" value="100"></div>
+        <div class="field"><label for="simFile">Coba gambarmu sendiri</label><input class="input" type="file" id="simFile" accept="image/*" style="padding-top:10px"></div></div>
+      <p class="panel-sub" style="margin-top:12px">Simulasi memakai matriks Machado, Oliveira &amp; Fernandes (2009) pada RGB linear. Tingkat di bawah 100% adalah interpolasi linear yang berupa pendekatan. Hasilnya ilustrasi edukatif dan bergantung pada layarmu.</p>
+    </section>
+
+    <h2 class="block-title block">Jenis-jenis buta warna</h2>
+    <div class="grid g3" style="margin-top:20px">
+      <article class="panel type-card"><h3>Merah–hijau</h3><p>Protanomali, protanopia, deuteranomali, deuteranopia. Paling umum. Sulit membedakan merah, hijau, kuning, dan cokelat.</p><div class="spec"></div></article>
+      <article class="panel type-card"><h3>Biru–kuning</h3><p>Tritanomali dan tritanopia. Jauh lebih jarang. Sulit membedakan biru dengan hijau, dan kuning dengan merah muda atau ungu.</p><div class="spec"></div></article>
+      <article class="panel type-card"><h3>Total</h3><p>Monokromasi atau akromatopsia. Sangat langka. Warna hampir tidak dikenali dan dunia tampak dalam skala abu-abu.</p><div class="spec" style="filter:grayscale(1)"></div></article>
+    </div>
+    <p class="block-lead" style="margin-top:16px">Menurut Colour Blind Awareness, sekitar 8% pria dan 0,5% wanita keturunan Eropa Utara memiliki defisiensi merah–hijau. Angka berbeda di tiap populasi. Pelajari lebih lanjut di <a class="text-link" style="display:inline" href="https://www.colourblindawareness.org/colour-blindness/types-of-colour-blindness/" target="_blank" rel="noopener">colourblindawareness.org</a>.</p>
+
+    <div class="grid g2 block">
+      <section class="panel"><h2 class="block-title" style="font-size:24px">Penyebab</h2><ul style="margin:14px 0 0 18px;line-height:1.85;color:#5c4863;font-size:14.5px">
+        <li><b>Genetik (bawaan).</b> Sebagian besar kasus diwariskan lewat kromosom X akibat mutasi gen pigmen kerucut.</li>
+        <li><b>Kondisi medis.</b> Glaukoma, degenerasi makula, katarak, atau retinopati diabetik dapat memengaruhi persepsi warna.</li>
+        <li><b>Obat atau zat kimia tertentu</b> yang mengganggu retina atau saraf optik.</li>
+        <li><b>Penuaan atau cedera</b> pada mata maupun area penglihatan di otak.</li></ul></section>
+      <section class="panel"><h2 class="block-title" style="font-size:24px">Penanganan &amp; alat bantu</h2><p style="margin-top:10px">Buta warna genetik belum dapat disembuhkan, tetapi aktivitas sehari-hari bisa dibantu.</p><ul style="margin:10px 0 0 18px;line-height:1.85;color:#5c4863;font-size:14.5px">
+        <li>Periksa ke dokter mata, terutama bila perubahan warna muncul tiba-tiba.</li>
+        <li>Kacamata atau lensa dengan filter warna dapat menambah kontras pada kasus tertentu.</li>
+        <li>Gunakan fitur filter warna di ponsel/komputer dan aplikasi pengenal warna.</li>
+        <li>Untuk desain: jangan hanya mengandalkan warna. Tambahkan label, pola, atau ikon. Cek di <a class="text-link" style="display:inline" href="alat-warna.html">Alat warna</a>.</li></ul></section>
+    </div>
+
+    <h2 class="block-title block" id="faq">Pertanyaan umum</h2>
+    <div style="margin-top:18px;max-width:820px">
+      <details class="qa"><summary>Apakah VisionColor mendiagnosis buta warna?</summary><p>Tidak. VisionColor adalah media skrining dan edukasi. Diagnosis dilakukan tenaga kesehatan yang kompeten dengan alat terstandar.</p></details>
+      <details class="qa"><summary>Mengapa tes hanya enam plate?</summary><p>Enam plate cukup untuk skrining singkat, tetapi terlalu sedikit untuk menentukan jenis atau tingkat. Semuanya juga menguji sumbu merah–hijau.</p></details>
+      <details class="qa"><summary>Apakah hasilnya selalu akurat?</summary><p>Tidak. Kualitas layar, kecerahan, filter warna, pencahayaan, dan kondisi mata memengaruhi hasil. Ambang kategori di VisionColor adalah heuristik dan belum divalidasi dengan data klinis.</p></details>
+      <details class="qa"><summary>Bagaimana peran Machine Learning?</summary><p>KNN, SVM, dan Random Forest hanya dilatih bila ada cukup peserta dengan label dari pemeriksaan independen. Saat data belum cukup, sistem tidak menampilkan akurasi apa pun. Lihat Dashboard.</p></details>
+      <details class="qa"><summary>Data apa yang disimpan?</summary><p>Hanya jika kamu setuju: enam jawaban, waktu respons, dan ID acak di perangkatmu. Tanpa nama atau email. Kamu bisa menghapusnya di halaman Riwayat.</p></details>
+      <details class="qa"><summary>Apakah harus membuat akun?</summary><p>Tidak.</p></details>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/simulator.js"></script>
+</body>
+</html>
