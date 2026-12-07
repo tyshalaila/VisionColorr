@@ -1,0 +1,58 @@
+PASS Plate 2-6 (plate 1 diverifikasi terpisah, lihat plate1.js) piksel identik dengan versi lama [-1815923321,-1656492362,77039535,276131126,-1509236317,27046111] vs [-1863457742,-1656492362,77039535,276131126,-1509236317,27046111]
+PASS Mulai Tes scroll ke #test, judul y=166 di bawah navbar (82)
+PASS Plate soal 1 terlihat di viewport desktop (bottom=752)
+PASS Label "Soal 1 dari 6"
+PASS Validasi jawaban kosong muncul: Pilih salah satu jawaban terlebih dahulu. Jika kamu tidak melihat angka, pilih “Tidak melihat”.
+PASS Error hilang setelah memilih
+PASS Sebelumnya: jawaban soal 2 tetap tersimpan
+PASS Reload: posisi & jawaban dipulihkan dari sessionStorage
+PASS Soal 6: tombol Selesai muncul
+PASS Selesai tanpa jawaban ditolak
+PASS Hasil tampil
+PASS Skor = 4 (12,3,29,tidak,74,45 → 4 sesuai kunci). Didapat 4
+PASS Disclaimer hasil persis PRD
+PASS Tidak ada label diagnosis di hasil
+PASS Ulangi Tes mereset ke soal 1
+PASS Plate tanpa transform/filter/transisi, ukuran 360px: none|none|0s|none|none|none|360px|360px
+PASS Tidak ada reveal di area tes
+PASS FAQ terbuka
+PASS FAQ tertutup via keyboard Enter
+PASS Anchor FAQ tidak tertutup navbar (y=221)
+PASS Scrollspy menandai FAQ
+PASS Navbar berubah (is-condensed) setelah hero
+PASS Lenis aktif
+PASS Informasi membuka informasi.html
+PASS Overlay tidak tertinggal (matrix(1, 0, 0, 0, 0, 0))
+PASS Entrance berjalan
+PASS Back ke beranda berfungsi
+PASS Forward ke informasi berfungsi
+PASS Mode normal: filter=none opacity=1 label=Normal
+PASS Mode protanopia: filter=url("#cs-protanopia") opacity=1 label=Protanopia
+PASS Mode deuteranopia: filter=url("#cs-deuteranopia") opacity=1 label=Deuteranopia
+PASS Mode tritanopia: filter=url("#cs-tritanopia") opacity=1 label=Tritanopia
+PASS Mode monokromasi: filter=url("#cs-monokromasi") opacity=1 label=Monokromasi
+PASS Drag mouse → 20%: 20
+PASS Keyboard ArrowRight ×2 → 24
+PASS End → 100
+PASS Home → 0
+PASS Touch (pointer events) drag → 80%: 80
+PASS Menu mobile terbuka, aria-expanded=true
+PASS Escape menutup menu & fokus kembali ke tombol
+PASS Reduced motion index: Lenis off, semua konten tampil (tersembunyi=0)
+PASS Reduced motion informasi: Lenis off, semua konten tampil (tersembunyi=0)
+PASS Reduced motion: tes tetap berfungsi
+PASS Tanpa JavaScript: konten tetap tampil
+PASS index @375px overflowX=0, target <44px: []
+PASS informasi @375px overflowX=0, target <44px: []
+PASS index @390px overflowX=0, target <44px: []
+PASS informasi @390px overflowX=0, target <44px: []
+PASS index @768px overflowX=0, target <44px: []
+PASS informasi @768px overflowX=0, target <44px: []
+PASS index @1024px overflowX=0, target <44px: []
+PASS informasi @1024px overflowX=0, target <44px: []
+PASS index @1440px overflowX=0, target <44px: []
+PASS informasi @1440px overflowX=0, target <44px: []
+PASS index @1920px overflowX=0, target <44px: []
+PASS informasi @1920px overflowX=0, target <44px: []
+PASS Tidak ada broken link/asset: []
+PASS Console error: []

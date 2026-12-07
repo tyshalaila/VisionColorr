@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "VisionColor: jalankan server",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/app.py",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "VisionColor: bangun profil CV plate",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/build_plate_profiles.py",
+      "console": "integratedTerminal"
+    }
+  ]
+}

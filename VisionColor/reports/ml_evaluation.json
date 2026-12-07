@@ -1,0 +1,18 @@
+{
+ "status": "data_belum_cukup",
+ "message": "Evaluasi model tidak dijalankan karena data berlabel referensi belum memadai. Tidak ada akurasi yang dilaporkan.",
+ "readiness": {
+  "ready": false,
+  "total_tests_in_database": 2,
+  "labeled_tests": 0,
+  "labeled_participants": 0,
+  "participants_per_class": {},
+  "min_participants_required": 30,
+  "min_per_class_required": 8,
+  "reasons": [
+   "Peserta berlabel referensi baru 0; dibutuhkan minimal 30.",
+   "Setiap kelas butuh minimal 8 peserta berlabel dan harus ada dua kelas atau lebih (saat ini: belum ada)."
+  ]
+ },
+ "generated_at": "2026-12-07T08:53:46+00:00"
+}

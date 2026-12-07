@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informasi Buta Warna — VisionColor</title>
+  <meta name="description" content="Pelajari lebih lanjut mengenai pengertian buta warna, jenis-jenisnya, penyebab, opsi penanganan umum, serta coba simulasi perbandingan penglihatan warna.">
+  <meta name="theme-color" content="#F5F2EC">
+  <meta name="view-transition" content="same-origin">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
+  <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function (h) {
+      var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      h.classList.add('js');
+      // content remains visible until a reveal actually starts.
+      try { if (sessionStorage.getItem('cs:curtain')) { sessionStorage.removeItem('cs:curtain'); if (!rm) h.classList.add('curtain-in'); } } catch (e) {}
+      window.csReveal = new Promise(function (done) {
+        return done(); // page fade is handled by the CSS curtain
+        addEventListener('pagereveal', function (e) {
+          if (!e.viewTransition) return done();
+          h.classList.add('via-vt');
+          e.viewTransition.finished.then(done, done);
+        }, { once: true });
+      });
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#color-simulator">Langsung ke simulasi</a>
+  <div class="page-curtain" aria-hidden="true"></div>
+
+  <!-- filter simulasi: Machado, Oliveira & Fernandes (2009), severity 1.0, di ruang linearRGB.
+       monokromasi: luminans relatif Rec. 709 (0.2126, 0.7152, 0.0722) di linearRGB. Lihat design.md §7. -->
+  <svg class="sim-filters" aria-hidden="true" focusable="false">
+    <filter id="cs-protanopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+    <filter id="cs-deuteranopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+    <filter id="cs-tritanopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+    <filter id="cs-monokromasi" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter>
+  </svg>
+
+  <header class="site-nav">
+    <nav class="nav-bar" aria-label="Navigasi utama">
+      <a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true"></span>VisionColor</a>
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="index.html#test">Tes</a></li>
+          <li><a href="informasi.html" aria-current="page">Informasi</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <a class="primary-button btn-sm nav-cta" href="index.html#test">Mulai Tes</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu">
+        <span class="nav-toggle-lines" aria-hidden="true"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Header Informasi -->
+    <section class="section hero info-hero" id="top" aria-labelledby="info-title">
+      <div class="container info-hero-grid">
+        <div>
+
+          <h1 class="hero-title" id="info-title" data-hero="words">Informasi Buta Warna</h1>
+          <p class="lead hero-lead" data-hero>Pelajari lebih lanjut mengenai pengertian buta warna, jenis-jenisnya, penyebab, opsi penanganan umum, serta coba simulasi perbandingan penglihatan warna.</p>
+          <div class="hero-actions" data-hero>
+            <a class="secondary-button" href="index.html">
+              <svg class="icon icon-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Kembali ke Beranda</a>
+            <a class="primary-button" href="index.html#test">Mulai Tes
+              <svg class="icon icon-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="specimen" data-hero aria-hidden="true">
+          <div class="specimen-row"><span>Normal</span><div class="spectrum"></div></div>
+          <div class="specimen-row"><span>Protanopia</span><div class="spectrum sim-f-protanopia"></div></div>
+          <div class="specimen-row"><span>Deuteranopia</span><div class="spectrum sim-f-deuteranopia"></div></div>
+          <div class="specimen-row"><span>Tritanopia</span><div class="spectrum sim-f-tritanopia"></div></div>
+          <div class="specimen-row"><span>Monokromasi</span><div class="spectrum sim-f-monokromasi"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Pengertian -->
+    <section class="section" id="info-overview" tabindex="-1" aria-labelledby="overview-title">
+      <div class="container split">
+        <div class="split-aside section-head">
+
+          <h2 class="h2" id="overview-title" data-reveal="words">Apa Itu Buta Warna?</h2>
+        </div>
+        <div class="split-main">
+          <p class="statement" data-reveal>Buta warna atau defisiensi penglihatan warna adalah kondisi ketika mata memiliki keterbatasan dalam membedakan warna tertentu akibat perbedaan fungsi sel kerucut (cone cells) pada retina. Kondisi ini tidak selalu berarti seseorang hanya melihat warna hitam dan putih.</p>
+          <figure class="info-card cone-figure" data-reveal>
+            <svg class="cone-svg" viewBox="0 0 640 240" role="img" aria-label="Ilustrasi tiga kurva kepekaan sel kerucut di atas pita spektrum warna">
+              <defs><linearGradient id="cone-spec" x1="0" x2="1"><stop offset="0" stop-color="#3B4CA8"/><stop offset=".25" stop-color="#2F7FC6"/><stop offset=".45" stop-color="#2FA84F"/><stop offset=".62" stop-color="#9BC53D"/><stop offset=".75" stop-color="#F6C431"/><stop offset=".87" stop-color="#F2811D"/><stop offset="1" stop-color="#E5262A"/></linearGradient></defs>
+              <line x1="0" y1="200" x2="640" y2="200" stroke="#8C8678"/>
+              <path d="M0,175.2 L8,167.1 L16,157.5 L24,146.4 L32,134.1 L40,120.8 L48,107.2 L56,93.9 L64,81.5 L72,71.0 L80,62.9 L88,57.7 L96,56.0 L104,57.7 L112,62.9 L120,71.0 L128,81.5 L136,93.9 L144,107.2 L152,120.8 L160,134.1 L168,146.4 L176,157.5 L184,167.1 L192,175.2 L200,181.7 L208,186.8 L216,190.8 L224,193.7 L232,195.8 L240,197.2 L248,198.2 L256,198.9 L264,199.3 L272,199.6 L280,199.8 L288,199.9 L296,199.9 L304,200.0 L312,200.0 L320,200.0 L328,200.0 L336,200.0 L344,200.0 L352,200.0 L360,200.0 L368,200.0 L376,200.0 L384,200.0 L392,200.0 L400,200.0 L408,200.0 L416,200.0 L424,200.0 L432,200.0 L440,200.0 L448,200.0 L456,200.0 L464,200.0 L472,200.0 L480,200.0 L488,200.0 L496,200.0 L504,200.0 L512,200.0 L520,200.0 L528,200.0 L536,200.0 L544,200.0 L552,200.0 L560,200.0 L568,200.0 L576,200.0 L584,200.0 L592,200.0 L600,200.0 L608,200.0 L616,200.0 L624,200.0 L632,200.0 L640,200.0" fill="none" stroke="#3B4CA8" stroke-width="2.5"/><path d="M0,199.8 L8,199.7 L16,199.6 L24,199.5 L32,199.3 L40,199.0 L48,198.7 L56,198.2 L64,197.6 L72,196.8 L80,195.8 L88,194.5 L96,193.0 L104,191.0 L112,188.7 L120,185.9 L128,182.6 L136,178.6 L144,174.1 L152,168.9 L160,163.0 L168,156.4 L176,149.1 L184,141.2 L192,132.7 L200,123.7 L208,114.4 L216,104.9 L224,95.3 L232,85.9 L240,76.9 L248,68.4 L256,60.7 L264,54.0 L272,48.4 L280,44.2 L288,41.4 L296,40.1 L304,40.3 L312,42.1 L320,45.4 L328,50.1 L336,56.1 L344,63.2 L352,71.1 L360,79.8 L368,89.0 L376,98.5 L384,108.1 L392,117.5 L400,126.7 L408,135.6 L416,143.9 L424,151.6 L432,158.6 L440,165.0 L448,170.7 L456,175.7 L464,180.0 L472,183.7 L480,186.9 L488,189.5 L496,191.7 L504,193.5 L512,195.0 L520,196.2 L528,197.1 L536,197.8 L544,198.4 L552,198.8 L560,199.1 L568,199.4 L576,199.5 L584,199.7 L592,199.8 L600,199.8 L608,199.9 L616,199.9 L624,199.9 L632,200.0 L640,200.0" fill="none" stroke="#2FA84F" stroke-width="2.5"/><path d="M0,199.9 L8,199.9 L16,199.9 L24,199.8 L32,199.7 L40,199.6 L48,199.5 L56,199.4 L64,199.1 L72,198.8 L80,198.5 L88,198.0 L96,197.4 L104,196.7 L112,195.8 L120,194.7 L128,193.3 L136,191.7 L144,189.7 L152,187.4 L160,184.7 L168,181.5 L176,177.9 L184,173.8 L192,169.1 L200,163.9 L208,158.2 L216,152.0 L224,145.2 L232,138.0 L240,130.4 L248,122.5 L256,114.4 L264,106.2 L272,98.0 L280,89.9 L288,82.2 L296,75.0 L304,68.3 L312,62.4 L320,57.4 L328,53.4 L336,50.4 L344,48.6 L352,48.0 L360,48.6 L368,50.4 L376,53.4 L384,57.4 L392,62.4 L400,68.3 L408,75.0 L416,82.2 L424,89.9 L432,98.0 L440,106.2 L448,114.4 L456,122.5 L464,130.4 L472,138.0 L480,145.2 L488,152.0 L496,158.2 L504,163.9 L512,169.1 L520,173.8 L528,177.9 L536,181.5 L544,184.7 L552,187.4 L560,189.7 L568,191.7 L576,193.3 L584,194.7 L592,195.8 L600,196.7 L608,197.4 L616,198.0 L624,198.5 L632,198.8 L640,199.1" fill="none" stroke="#B83A14" stroke-width="2.5"/><text x="96" y="44" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600" fill="#17150F">S</text><text x="299" y="28" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600" fill="#17150F">M</text><text x="352" y="36" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600" fill="#17150F">L</text>
+              <rect x="0" y="214" width="640" height="16" rx="3" fill="url(#cone-spec)"/>
+            </svg>
+            <figcaption>Ilustrasi persepsi warna oleh sel kerucut pada retina.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Simulator -->
+    <section class="section sim-section" id="color-simulator" tabindex="-1" aria-labelledby="sim-title">
+      <div class="container">
+        <div class="test-head">
+          <div class="section-head">
+
+            <h2 class="h2" id="sim-title" data-reveal="words">Simulasi Penglihatan: Normal vs. Buta Warna</h2>
+          </div>
+          <p class="lead" id="sim-desc" data-reveal>Pilih jenis kondisi di bawah ini untuk membandingkan bagaimana spektrum warna terlihat pada penglihatan normal dan simulasi defisiensi penglihatan warna.</p>
+        </div>
+
+        <div class="simulator-container" data-reveal>
+          <div class="simulator-controls" role="group" aria-label="Mode simulasi" aria-describedby="sim-desc">
+            <button class="sim-mode" type="button" data-sim-mode="normal" aria-pressed="false">Normal</button>
+            <button class="sim-mode" type="button" data-sim-mode="protanopia" aria-pressed="false">Protanopia</button>
+            <button class="sim-mode" type="button" data-sim-mode="deuteranopia" aria-pressed="true">Deuteranopia</button>
+            <button class="sim-mode" type="button" data-sim-mode="tritanopia" aria-pressed="false">Tritanopia</button>
+            <button class="sim-mode" type="button" data-sim-mode="monokromasi" aria-pressed="false">Monokromasi</button>
+          </div>
+
+          <div class="sim-stage">
+            <img src="assets/garden.jpg" width="800" height="500" alt="Gambar contoh: lampu lalu lintas merah, kuning, dan hijau, bunga merah dan merah muda di bukit hijau, matahari kuning di langit biru, buah-buahan, serta pita spektrum warna." loading="lazy" decoding="async">
+            <div class="sim-clip" aria-hidden="true">
+              <img class="sim-layer is-front sim-f-deuteranopia" src="assets/garden.jpg" width="800" height="500" alt="" loading="lazy" decoding="async">
+              <img class="sim-layer" src="assets/garden.jpg" width="800" height="500" alt="" loading="lazy" decoding="async">
+            </div>
+            <span class="sim-tag sim-tag-left" aria-hidden="true">Normal</span>
+            <span class="sim-tag sim-tag-right" id="sim-mode-label" aria-hidden="true">Deuteranopia</span>
+            <div class="sim-divider" aria-hidden="true"></div>
+            <div class="sim-handle" role="slider" tabindex="0" aria-orientation="horizontal"
+                 aria-label="Pembanding: kiri penglihatan normal, kanan simulasi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+            </div>
+          </div>
+
+          <div class="sim-foot">
+            <p class="sim-hint">Geser pembatas di tengah untuk membandingkan tampilan normal dan simulasi.</p>
+            <p class="note">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+              <span>Catatan: Simulasi ini bersifat ilustrasi edukatif dan dapat dipengaruhi oleh pengaturan layar perangkat.</span>
+            </p>
+          </div>
+          <p class="sr-only" id="sim-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Jenis Buta Warna -->
+    <section class="section" id="color-types" tabindex="-1" aria-labelledby="types-title">
+      <div class="container">
+        <div class="section-head">
+
+          <h2 class="h2" id="types-title" data-reveal="words">Jenis-Jenis Buta Warna</h2>
+        </div>
+        <ol class="types-list">
+          <li class="type-row" data-reveal>
+            <span class="type-num" aria-hidden="true">01</span>
+            <div>
+              <h3 class="h3"><span class="sr-only">1. </span>Defisiensi Merah-Hijau <span class="type-sub">(Protanomali, Protanopia, Deuteranomali, Deuteranopia)<span class="sr-only">:</span></span></h3>
+              <p>Jenis yang paling umum, membuat penderitanya kesulitan membedakan gradasi warna merah, hijau, kuning, dan cokelat.</p>
+            </div>
+            <div class="type-compare" aria-hidden="true">
+              <div><span>Normal</span><span class="spectrum spectrum-sm" data-reveal="scale-x"></span></div>
+              <div><span>Protanopia</span><span data-reveal="scale-x" class="spectrum spectrum-sm sim-f-protanopia"></span></div>
+              <div><span>Deuteranopia</span><span data-reveal="scale-x" class="spectrum spectrum-sm sim-f-deuteranopia"></span></div>
+            </div>
+          </li>
+          <li class="type-row" data-reveal>
+            <span class="type-num" aria-hidden="true">02</span>
+            <div>
+              <h3 class="h3"><span class="sr-only">2. </span>Defisiensi Biru-Kuning <span class="type-sub">(Tritanomali, Tritanopia)<span class="sr-only">:</span></span></h3>
+              <p>Kondisi yang lebih jarang terjadi, memengaruhi kemampuan membedakan biru dengan hijau serta kuning dengan merah muda atau ungu.</p>
+            </div>
+            <div class="type-compare" aria-hidden="true">
+              <div><span>Normal</span><span class="spectrum spectrum-sm" data-reveal="scale-x"></span></div>
+              <div><span>Tritanopia</span><span data-reveal="scale-x" class="spectrum spectrum-sm sim-f-tritanopia"></span></div>
+            </div>
+          </li>
+          <li class="type-row" data-reveal>
+            <span class="type-num" aria-hidden="true">03</span>
+            <div>
+              <h3 class="h3"><span class="sr-only">3. </span>Buta Warna Total <span class="type-sub">(Monokromasi / Akromatopsia)<span class="sr-only">:</span></span></h3>
+              <p>Kondisi sangat langka ketika seseorang tidak dapat mengenali warna sama sekali dan melihat dunia dalam skala abu-abu.</p>
+            </div>
+            <div class="type-compare" aria-hidden="true">
+              <div><span>Normal</span><span class="spectrum spectrum-sm" data-reveal="scale-x"></span></div>
+              <div><span>Monokromasi</span><span data-reveal="scale-x" class="spectrum spectrum-sm sim-f-monokromasi"></span></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Penyebab -->
+    <section class="section causes" id="color-causes" tabindex="-1" aria-labelledby="causes-title">
+      <div class="container split">
+        <div class="split-aside section-head is-sticky">
+
+          <h2 class="h2" id="causes-title" data-reveal="words">Penyebab Buta Warna</h2>
+        </div>
+        <ul class="split-main cause-list" data-reveal-stagger>
+          <li class="cause"><div><h3 class="h3">Faktor Genetik (Bawaan)<span class="sr-only">:</span></h3> <p>Sebagian besar kasus diturunkan melalui kromosom X sejak lahir akibat mutasi gen yang memengaruhi pigmen sel kerucut di retina.</p></div></li>
+          <li class="cause"><div><h3 class="h3">Kondisi Medis Tertentu<span class="sr-only">:</span></h3> <p>Penyakit seperti glaukoma, degenerasi makula, katarak, atau retinopati diabetik dapat memengaruhi persepsi warna.</p></div></li>
+          <li class="cause"><div><h3 class="h3">Efek Samping Obat atau Paparan Zat Kimia<span class="sr-only">:</span></h3> <p>Beberapa jenis obat tertentu atau paparan bahan kimia dapat mengganggu fungsi saraf optik atau retina.</p></div></li>
+          <li class="cause"><div><h3 class="h3">Faktor Penuaan atau Cedera<span class="sr-only">:</span></h3> <p>Perubahan lensa mata seiring bertambahnya usia maupun cedera pada mata atau otak bagian penglihatan.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Penanganan -->
+    <section class="section treatment" id="color-treatment" tabindex="-1" aria-labelledby="treat-title">
+      <div class="container">
+        <div class="treat-head">
+          <div class="section-head">
+
+            <h2 class="h2" id="treat-title" data-reveal="words">Penanganan dan Alat Bantu</h2>
+          </div>
+          <p class="lead" data-reveal>Saat ini, buta warna akibat faktor genetik belum dapat disembuhkan secara permanen. Namun, terdapat berbagai cara dan alat bantu untuk mendukung aktivitas sehari-hari:</p>
+        </div>
+        <ul class="treat-grid" data-reveal-stagger>
+          <li class="info-card is-primary">
+            <span class="treat-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <div><h3 class="h3">Konsultasi Dokter Mata<span class="sr-only">:</span></h3> <p>Pemeriksaan menyeluruh untuk mengetahui jenis serta penyebab pastinya, terutama jika perubahan penglihatan warna muncul secara tiba-tiba.</p></div>
+          </li>
+          <li class="info-card">
+            <span class="treat-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 14l1.5-6h2M21 14l-1.5-6h-2"/></svg></span>
+            <div><h3 class="h3">Kacamata atau Lensa Kontak Khusus<span class="sr-only">:</span></h3> <p>Lensa dengan filter warna tertentu yang dapat membantu meningkatkan kontras antarwarna pada kondisi defisiensi tertentu.</p></div>
+          </li>
+          <li class="info-card">
+            <span class="treat-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><h3 class="h3">Teknologi dan Aplikasi Aksesibilitas<span class="sr-only">:</span></h3> <p>Penggunaan fitur filter warna pada ponsel/komputer serta aplikasi pengenal warna untuk membantu aktivitas harian.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-mark">VisionColor</p>
+      <div class="footer-grid">
+        <p>Website edukasi untuk eksplorasi persepsi warna.</p>
+        <nav class="footer-nav" aria-label="Navigasi footer">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#test">Tes</a></li>
+            <li><a href="informasi.html" aria-current="page">Informasi</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <p class="footer-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Informasi di halaman ini bersifat edukatif dan bukan pengganti konsultasi medis.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="js/simulator.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

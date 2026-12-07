@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Lab — VisionColor</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body data-layout="inner" data-page="lab" id="top">
+  <main class="page-main" id="main">
+    <header class="page-head">
+      <span class="badge muted">Computer Vision pada gambar stimulus</span>
+      <h1 class="page-title">CV <span class="accent">Lab</span></h1>
+      <p class="page-lead">Di sini sistem “membaca” gambar plate: memisahkan titik, memperkirakan angka tersembunyi tanpa label, lalu mengukur seberapa besar kontrasnya bertahan pada simulasi buta warna. Bagian ini hanya menilai gambar, bukan peserta.</p>
+      <div class="note" style="margin-top:20px"><strong>Spoiler.</strong> Halaman ini memperlihatkan angka pada plate. Sebaiknya buka setelah menyelesaikan tes.</div>
+    </header>
+
+    <div class="tabs" role="tablist" data-tabs aria-label="Bagian CV Lab">
+      <button role="tab" data-tab="plate" aria-selected="true">Analisis plate</button>
+      <button role="tab" data-tab="upload">Gambar sendiri</button>
+      <button role="tab" data-tab="method">Metodologi</button>
+    </div>
+
+    <div style="margin-top:28px">
+    <!-- PLATE -->
+    <section data-panel="plate">
+      <div class="chips" id="plateChips" role="group" aria-label="Pilih plate"></div>
+      <div id="plateView" style="margin-top:24px"><div class="state"><div class="spinner"></div>Memuat profil…</div></div>
+    </section>
+
+    <!-- UPLOAD -->
+    <section data-panel="upload" hidden>
+      <div class="grid g-split">
+        <div class="panel"><h3>Analisis gambar apa pun</h3><p>Unggah gambar (desain, grafik, peta) untuk melihat palet, statistik RGB/CIELAB, bagaimana gambar terlihat pada simulasi, dan pasangan warna yang menjadi sulit dibedakan.</p>
+          <label class="dropzone" id="drop" style="margin-top:16px" tabindex="0"><b>Seret gambar ke sini atau klik untuk memilih</b><span>PNG, JPG, atau WEBP · maksimal 5 MB</span><input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+          <p class="panel-sub" id="upStatus" role="status" style="margin-top:10px"></p></div>
+        <div class="panel panel--tint"><h3>Yang dihitung</h3><ul class="steps" style="margin-top:14px"><li>Resize ke maksimal 360 px, piksel transparan diabaikan.</li><li>Palet 5 warna dengan k-means di CIELAB.</li><li>Simulasi protanopia, deuteranopia, tritanopia, akromatopsia.</li><li>Pasangan palet yang selisihnya runtuh (ΔE00 &lt; 6) setelah simulasi.</li></ul></div>
+      </div>
+      <div id="upResult" style="margin-top:24px"></div>
+    </section>
+
+    <!-- METODE -->
+    <section data-panel="method" hidden>
+      <div class="grid g2">
+        <div class="panel"><h3>Alur pemrosesan stimulus</h3><ol class="steps" style="margin-top:14px">
+          <li>Muat PNG <b>dengan channel alpha</b>. Piksel transparan dibuang karena tidak pernah terlihat peserta.</li>
+          <li>Resize ke 480 px (INTER_AREA) agar fitur antarplate sebanding.</li>
+          <li>Bilateral filter ringan untuk menekan artefak kompresi.</li>
+          <li>Konversi sRGB → CIELAB (D65), perhitungan ΔE memakai CIEDE2000.</li>
+          <li>K-means (k = 2–4) pada a*, b*, 0,5·L*; klaster yang paling terkelompok secara spasial dianggap figure.</li>
+          <li>Simulasi CVD (Machado 2009) pada piksel yang sama, lalu ukur retensi kontras.</li></ol></div>
+        <div class="panel"><h3>Fungsi CV dan analisis respons dipisah</h3>
+          <p><b>Computer Vision</b> hanya menjawab: <i>seperti apa plate ini secara fisik?</i> Hasilnya identik untuk siapa pun.</p>
+          <p><b>Analisis respons</b> hanya menjawab: <i>apa yang dijawab peserta?</i> Satu-satunya jembatan adalah sifat plate (kekuatan skrining) yang dipakai untuk menafsirkan pola jawaban.</p>
+          <p>Fitur CV tidak dimasukkan ke model ML sebagai kolom per peserta karena nilainya konstan untuk semua orang pada plate yang sama.</p></div>
+        <div class="panel panel--tint"><h3>Perbaikan dari versi awal</h3><ul style="margin:10px 0 0 18px;line-height:1.8;color:#5c4863;font-size:14px">
+          <li>Lima plate memiliki alpha. Versi lama menganalisis RGB tersembunyi (di Ishihara_74 sekitar 51% piksel), sehingga “94% area berwarna” adalah artefak.</li>
+          <li>Ambang HSV tetap membuang titik abu-abu pada Ishihara_42.</li>
+          <li>Statistik dihitung pada resolusi berbeda-beda; kini seragam.</li>
+          <li>Mask hanya disimpan sebagai gambar; kini dipakai untuk kontras, simulasi, dan grafik.</li></ul></div>
+        <div class="panel"><h3>Keterbatasan</h3><ul style="margin:10px 0 0 18px;line-height:1.8;color:#5c4863;font-size:14px">
+          <li>Figure-ground diperkirakan tanpa label dan diperiksa secara visual. Tidak ada akurasi segmentasi yang dilaporkan.</li>
+          <li>Simulasi CVD adalah model, bukan pengukuran pada orang.</li>
+          <li>Keenam plate semuanya menguji sumbu merah–hijau.</li>
+          <li>Warna di layar bergantung pada kalibrasi perangkat.</li></ul></div>
+      </div>
+    </section>
+    </div>
+  </main>
+  <script src="assets/vendor/chart.umd.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cvlab.js"></script>
+</body>
+</html>

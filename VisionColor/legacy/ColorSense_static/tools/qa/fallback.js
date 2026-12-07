@@ -1,0 +1,18 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:1440,height:900}});
+await c.addInitScript(()=>{delete window.CSSViewTransitionRule; delete window.onpagereveal;});
+const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
+await p.goto('http://localhost:8090/index.html',{waitUntil:'networkidle'}); await p.waitForTimeout(1200);
+console.log('VT rule present:', await p.evaluate(()=>'CSSViewTransitionRule' in window));
+await p.click('.hero-actions .secondary-button');
+await p.waitForTimeout(150); console.log('mid-leave curtain', await p.evaluate(()=>getComputedStyle(document.querySelector('.page-curtain')).transform));
+await p.waitForURL('**/informasi.html'); await p.waitForTimeout(80);
+console.log('arrive class', await p.evaluate(()=>document.documentElement.className), await p.evaluate(()=>getComputedStyle(document.querySelector('.page-curtain')).transform));
+await p.screenshot({path:process.argv[2]+'/fallback-mid.png'});
+await p.waitForTimeout(1500);
+console.log('settled', await p.evaluate(()=>[document.documentElement.className, getComputedStyle(document.querySelector('.page-curtain')).transform, getComputedStyle(document.querySelector('#info-title .word > span')).transform]));
+await p.click('.hero-actions .secondary-button'); await p.waitForURL('**/index.html'); await p.waitForTimeout(1500);
+console.log('back to index', await p.evaluate(()=>[document.documentElement.className, getComputedStyle(document.querySelector('.page-curtain')).transform]));
+await p.goBack(); await p.waitForTimeout(1200);
+console.log('history back', p.url(), await p.evaluate(()=>[document.documentElement.className, getComputedStyle(document.querySelector('.page-curtain')).transform]));
+console.log('errors', errs); await b.close();})();

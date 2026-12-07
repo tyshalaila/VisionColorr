@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ColorSense — Kenali Persepsi Warnamu!</title>
+  <meta name="description" content="ColorSense adalah website interaktif untuk membantu kamu mengeksplorasi kemampuan membedakan warna melalui tes berbasis pola Ishihara serta memahami informasi seputar buta warna.">
+  <meta name="theme-color" content="#F5F2EC">
+  <meta name="view-transition" content="same-origin">
+  <link rel="icon" href="assets/icon.png" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
+  <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* dijalankan sebelum render: status motion & selesai transisi halaman. */
+    (function (h) {
+      var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      h.classList.add('js');
+      if (!rm) h.classList.add('iris-await');
+      // content remains visible until a reveal actually starts.
+      try { if (sessionStorage.getItem('cs:curtain')) { sessionStorage.removeItem('cs:curtain'); if (!rm) h.classList.add('curtain-in'); } } catch (e) {}
+      window.csReveal = new Promise(function (done) {
+        return done(); // page fade is handled by the CSS curtain
+        addEventListener('pagereveal', function (e) {
+          if (!e.viewTransition) return done();
+          h.classList.add('via-vt');
+          e.viewTransition.finished.then(done, done);
+        }, { once: true });
+      });
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#test">Langsung ke tes</a>
+  <div class="page-curtain" aria-hidden="true"></div>
+
+  <header class="site-nav">
+    <nav class="nav-bar" aria-label="Navigasi utama">
+      <a class="wordmark" href="#home"><span class="wordmark-mark" aria-hidden="true"></span>ColorSense</a>
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#home" data-spy="home" aria-current="true" class="is-active">Beranda</a></li>
+          <li><a href="#test" data-spy="test">Tes</a></li>
+          <li><a href="informasi.html">Informasi</a></li>
+          <li><a href="#faq" data-spy="faq">FAQ</a></li>
+        </ul>
+      </div>
+      <a class="primary-button btn-sm nav-cta" href="#test">Mulai Tes</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu">
+        <span class="nav-toggle-lines" aria-hidden="true"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="section hero" id="home" tabindex="-1" aria-labelledby="hero-title">
+      <div class="hero-iris" aria-hidden="true"><div class="iris-ring"></div></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+
+          <h1 class="hero-title" id="hero-title" data-hero="words">Kenali Persepsi Warnamu<span class="accent">!</span></h1>
+          <p class="lead hero-lead" data-hero>ColorSense adalah website interaktif untuk membantu kamu mengeksplorasi kemampuan membedakan warna melalui tes berbasis pola Ishihara (ini bebas kita mau pake apa hehe) serta memahami informasi seputar buta warna.</p>
+          <div class="hero-actions" data-hero>
+            <a class="primary-button" href="#test">Mulai Tes
+              <svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            <a class="secondary-button" href="informasi.html">Informasi
+              <svg class="icon icon-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tentang Tes -->
+    <section class="section about" id="about" tabindex="-1" aria-labelledby="about-title">
+      <div class="container split">
+        <div class="split-aside section-head">
+
+          <h2 class="h2" id="about-title" data-reveal="words">Tentang Tes</h2>
+        </div>
+        <div class="split-main">
+          <p class="statement" data-reveal>Tes ini menggunakan pola titik berwarna yang membentuk angka tertentu. Kamu akan diminta melihat pola tersebut dan memilih jawaban yang paling sesuai dengan apa yang kamu lihat.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Cara Kerja -->
+    <section class="section how" id="how-it-works" tabindex="-1" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+
+          <h2 class="h2" id="how-title" data-reveal="words">Cara Kerja</h2>
+        </div>
+        <ol class="steps" data-reveal-stagger>
+          <li class="step"><span class="step-num" aria-hidden="true">01</span><p><span class="sr-only">1. </span>Pastikan layar berada pada kecerahan yang nyaman.</p></li>
+          <li class="step"><span class="step-num" aria-hidden="true">02</span><p><span class="sr-only">2. </span>Amati setiap pola yang ditampilkan.</p></li>
+          <li class="step"><span class="step-num" aria-hidden="true">03</span><p><span class="sr-only">3. </span>Pilih jawaban yang sesuai dengan apa yang kamu lihat.</p></li>
+          <li class="step"><span class="step-num" aria-hidden="true">04</span><p><span class="sr-only">4. </span>Selesaikan seluruh soal untuk melihat ringkasan hasil.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Tes Buta Warna -->
+    <section class="section test-section" id="test" tabindex="-1" aria-labelledby="test-title">
+      <div class="container">
+        <div class="test-head">
+          <div class="section-head">
+
+            <h2 class="h2" id="test-title">Mulai Tes</h2>
+          </div>
+          <p class="lead" id="test-instruction">Amati pola berikut dan pilih jawaban yang paling sesuai dengan apa yang kamu lihat. Jika kamu tidak melihat angka tertentu, pilih “Tidak melihat”.</p>
+        </div>
+
+        <div class="test-shell" id="test-shell">
+          <div class="test-bar">
+            <p class="test-count" id="progress-label" tabindex="-1">Soal 1 dari 6</p>
+            <div class="test-progress" role="progressbar" aria-labelledby="progress-label" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+              <ol id="progress-segments" aria-hidden="true"></ol>
+            </div>
+          </div>
+          <div class="test-body">
+            <div class="test-plate" aria-busy="true">
+              <canvas id="plate-canvas" width="400" height="400" role="img" aria-label="Plate tes 1 dari 6"></canvas>
+              <p class="plate-error" id="plate-error" role="alert" hidden>Plate gagal dimuat. Muat ulang halaman untuk mencoba lagi.</p>
+            </div>
+            <form class="answer-form" novalidate aria-describedby="test-instruction">
+              <fieldset>
+                <legend>Angka berapa yang kamu lihat?</legend>
+                <div class="answer-options" id="answer-options"></div>
+              </fieldset>
+              <p class="field-error" id="answer-error" role="alert" hidden></p>
+              <div class="test-nav">
+                <button class="secondary-button" type="button" id="btn-prev">
+                  <svg class="icon icon-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Sebelumnya</button>
+                <button class="primary-button" type="button" id="btn-next">Berikutnya
+                  <svg class="icon icon-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <button class="primary-button" type="submit" id="btn-finish" hidden>Selesai
+                  <svg class="icon icon-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <noscript><p class="note">Tes membutuhkan JavaScript. Aktifkan JavaScript untuk mengerjakan tes.</p></noscript>
+
+        <div class="test-done" id="test-done" hidden>
+          <p>Tes sudah diselesaikan. Ringkasannya ada di bagian Hasil Tes.</p>
+          <div class="result-actions is-inline">
+            <a class="text-link" href="#result">Lihat hasil</a>
+            <button class="secondary-button" type="button" data-restart>Ulangi Tes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Hasil Tes -->
+    <section class="section result" id="result" tabindex="-1" aria-labelledby="result-title" hidden>
+      <div class="container result-grid">
+        <div class="section-head">
+
+          <h2 class="h2" id="result-title" tabindex="-1">Hasil Tes</h2>
+          <p class="lead">Tes telah selesai. Berikut ringkasan jawaban yang kamu berikan.</p>
+        </div>
+        <div>
+          <div class="result-summary" id="result-body" aria-live="polite"></div>
+          <p class="note result-note">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+            <span>Hasil ini merupakan informasi awal untuk edukasi dan bukan diagnosis medis. Kondisi penglihatan warna hanya dapat dipastikan melalui pemeriksaan oleh tenaga profesional.</span>
+          </p>
+          <div class="result-actions">
+            <button class="secondary-button" type="button" data-restart>
+              <svg class="icon icon-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Ulangi Tes</button>
+            <a class="primary-button" href="informasi.html">Pelajari Informasi Buta Warna
+              <svg class="icon icon-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Tentang ColorSense -->
+    <section class="section project" id="project" tabindex="-1" aria-labelledby="project-title">
+      <div class="container split">
+        <div class="split-aside section-head">
+
+          <h2 class="h2" id="project-title" data-reveal="words">Tentang ColorSense</h2>
+        </div>
+        <div class="split-main">
+          <p class="statement" data-reveal>ColorSense merupakan proyek blablabla...</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section faq" id="faq" tabindex="-1" aria-labelledby="faq-title">
+      <div class="container split">
+        <div class="split-aside section-head is-sticky">
+
+          <h2 class="h2" id="faq-title" data-reveal="words">FAQ</h2>
+        </div>
+        <div class="split-main faq-list" data-reveal-stagger>
+          <div class="faq-item">
+            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">Apakah hasil tes ini merupakan diagnosis?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div><p> tidak, ini hanyalah tugas RTC hhh.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">Apakah hasil tes bisa dipengaruhi layar?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div><p>mungkeeeennn.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">Apa yang harus dilakukan jika hasilnya mengkhawatirkan?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div><p>cb konsultasi sm dokter aja y.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-mark">ColorSense</p>
+      <div class="footer-grid">
+        <p>RTC JOSJIS - AWL, CLO, TICA, SANI 💗</p>
+        <nav class="footer-nav" aria-label="Navigasi footer">
+          <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#test">Tes</a></li>
+            <li><a href="informasi.html">Informasi</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <p class="footer-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Hasil tes bukan diagnosis medis</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="data/plates.js" defer></script>
+  <script src="js/test.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

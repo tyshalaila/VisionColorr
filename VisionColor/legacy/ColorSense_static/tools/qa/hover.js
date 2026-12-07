@@ -1,0 +1,10 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});
+await p.goto('http://localhost:8090/informasi.html',{waitUntil:'networkidle'});
+const c=p.locator('#color-treatment .info-card').nth(1); await c.scrollIntoViewIfNeeded(); await p.waitForTimeout(2000);
+const before=await c.evaluate(e=>getComputedStyle(e).transform); await c.hover(); await p.waitForTimeout(500);
+const after=await c.evaluate(e=>[getComputedStyle(e).transform,getComputedStyle(e).borderColor,getComputedStyle(e).boxShadow!=='none']);
+console.log('before',before,'after',after);
+const m=await b.newPage({viewport:{width:375,height:800},hasTouch:true,isMobile:true});
+await m.goto('http://localhost:8090/informasi.html'); console.log('hover media on touch:',await m.evaluate(()=>matchMedia('(hover: hover)').matches));
+await b.close();})();

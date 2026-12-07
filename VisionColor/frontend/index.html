@@ -1,0 +1,566 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1ebe8">
+  <meta name="description" content="VisionColor — eksplorasi persepsi warna melalui Computer Vision dan Machine Learning.">
+  <meta name="color-scheme" content="light">
+
+  <title>VisionColor® — See Beyond Colors</title>
+
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+
+<body data-page="home" id="top">
+
+  <div class="ambient-background" aria-hidden="true">
+    <div class="sunburst"></div>
+    <div class="sunburst-inner"></div>
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="ambient-glow glow-one"></div>
+    <div class="ambient-glow glow-two"></div>
+    <div class="ambient-glow glow-three"></div>
+    <div class="light-particles"></div>
+    <div class="noise"></div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="brand">
+      <span class="brand-symbol">V</span>
+      <span>vision<span class="brand-light">color</span><sup>®</sup></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="index.html" class="nav-link active">Beranda</a>
+      <a href="tes.html" class="nav-link">Tes Ishihara</a>
+      <a href="hue.html" class="nav-link">Hue</a>
+      <a href="edukasi.html" class="nav-link">Edukasi</a>
+      <a href="alat-warna.html" class="nav-link">Alat warna</a>
+      <a href="cv-lab.html" class="nav-link">CV Lab</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+    </nav>
+
+    <a href="tes.html" class="nav-button">
+      Mulai tes <span>↗</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Buka navigasi" aria-expanded="false"
+      aria-controls="navLinks" type="button">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+
+      <div class="hero-inner">
+
+        <div class="hero-copy">
+
+          <div class="eyebrow reveal">
+            <span class="status-dot"></span>
+            AN INTERACTIVE COLOR EXPERIENCE
+          </div>
+
+          <h1 class="hero-title reveal">
+            The world<br>
+            is not just<br>
+            <span class="gradient-text">black & white.</span>
+          </h1>
+
+          <p class="hero-description reveal">
+            Setiap orang melihat dunia dengan cara yang berbeda.
+            Kenali bagaimana kamu mempersepsikan warna melalui
+            pengalaman skrining yang interaktif.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="tes.html" class="button button-primary">
+              Mulai tes Ishihara <span>↗</span>
+            </a>
+
+            <a href="#about" class="text-link">
+              <span>Kenali platform kami</span>
+              <span class="text-link-icon" aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="hero-meta journey-stepper"
+            aria-label="Tahapan mengenal VisionColor">
+
+            <div class="meta-item">
+              <span class="meta-number">01</span>
+              <div class="meta-copy">
+                <span class="meta-title">Explore</span>
+                <span class="meta-description">Kenali persepsi warna</span>
+              </div>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-number">02</span>
+              <div class="meta-copy">
+                <span class="meta-title">Discover</span>
+                <span class="meta-description">Ikuti tes interaktif</span>
+              </div>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-number">03</span>
+              <div class="meta-copy">
+                <span class="meta-title">Understand</span>
+                <span class="meta-description">Pahami hasil skrining</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- HERO VISUAL -->
+        <div class="hero-visual" id="heroVisual">
+
+          <div class="visual-caption caption-top">
+            FIG. 001 / COLOR PERCEPTION
+          </div>
+
+          <div class="visual-orbit orbit-a"></div>
+          <div class="visual-orbit orbit-b"></div>
+          <div class="visual-orbit orbit-c"></div>
+          
+
+        <div class="color-universe" id="colorUniverse">
+            <div class="universe-halo"></div>
+
+            <!-- Bola kaca utama -->
+            <div class="universe-core"></div>
+
+            <!-- Bola kaca kecil yang bertumpuk -->
+            <div class="glass-bubble bubble-left"></div>
+            <div class="glass-bubble bubble-right"></div>
+            <div class="glass-bubble bubble-bottom"></div>
+
+            <!-- Cincin kaca dan orbit bercahaya -->
+            <div class="lens-rim"></div>
+            <div class="lens-orbit orbit-one"></div>
+            <div class="lens-orbit orbit-two"></div>
+            <div class="lens-orbit orbit-three"></div>
+
+            <!-- Kilau permukaan -->
+            <div class="lens-glint"></div>
+        </div>
+
+          <div class="color-universe" id="colorUniverse">
+            <div class="universe-halo"></div>
+            <div class="universe-core"></div>
+
+            <div class="blob blob-a"></div>
+            <div class="blob blob-b"></div>
+            <div class="blob blob-c"></div>
+            <div class="blob blob-d"></div>
+            <div class="blob blob-e"></div>
+            <div class="blob blob-f"></div>
+
+            <div class="universe-glass"></div>
+
+            <div class="universe-center">
+              <small>SEE BEYOND</small>
+            </div>
+          </div>
+
+          <div class="floating-tag tag-one">
+            <span class="tag-dot tag-dot-pink"></span>
+            COLOR / 01
+          </div>
+
+          <div class="floating-tag tag-two">
+            <span class="tag-dot tag-dot-blue"></span>
+            PERCEPTION / 02
+          </div>
+
+          <div class="visual-caption caption-bottom">
+            A DIFFERENT WAY TO SEE THE WORLD
+          </div>
+
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>VISIONCOLOR® — PERCEPTION MATTERS</span>
+        <a href="#about">SCROLL TO DISCOVER <span>↓</span></a>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-label="Explore discover understand">
+      <div class="marquee-track">
+        <span>EXPLORE YOUR COLORS</span><i>✳</i>
+        <span>DISCOVER YOUR PERCEPTION</span><i>✳</i>
+        <span>UNDERSTAND THE DIFFERENCE</span><i>✳</i>
+        <span>EXPLORE YOUR COLORS</span><i>✳</i>
+        <span>DISCOVER YOUR PERCEPTION</span><i>✳</i>
+        <span>UNDERSTAND THE DIFFERENCE</span><i>✳</i>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+      <div class="section-top reveal">
+        <span class="section-label">01 / ABOUT VISIONCOLOR</span>
+        <span class="section-index">A NEW PERSPECTIVE</span>
+      </div>
+
+      <div class="about-layout">
+        <div class="about-heading reveal">
+          <p class="eyebrow">MORE THAN WHAT MEETS THE EYE</p>
+          <h2>
+            Tidak semua orang<br>
+            melihat warna<br>
+            dengan <em>cara yang sama.</em>
+          </h2>
+        </div>
+
+        <div class="about-description reveal">
+          <div class="about-mark">“</div>
+          <p>
+            VisionColor adalah platform skrining persepsi warna
+            berbasis website yang dirancang untuk membantu pengguna
+            mengeksplorasi kemampuan membedakan warna melalui
+            pengalaman interaktif.
+          </p>
+          <p>
+            Dengan menggabungkan Computer Vision dan Machine Learning,
+            sistem mengeksplorasi karakteristik stimulus warna serta
+            pola respons pengguna untuk menghasilkan informasi yang
+            lebih terstruktur dan mudah dipahami.
+          </p>
+          <a href="#technology" class="arrow-link">
+            Kenali teknologi kami <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="about-bottom reveal">
+        <div class="about-stat">
+          <span class="stat-symbol">CV</span>
+          <span>COMPUTER VISION</span>
+        </div>
+        <div class="about-stat">
+          <span class="stat-symbol">ML</span>
+          <span>MACHINE LEARNING</span>
+        </div>
+        <div class="about-stat">
+          <span class="stat-symbol">UX</span>
+          <span>INTERACTIVE EXPERIENCE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section experience-section" id="experience">
+      <div class="section-top reveal">
+        <span class="section-label">02 / THE EXPERIENCE</span>
+        <span class="section-index">EXPLORE THE POSSIBILITIES</span>
+      </div>
+
+      <div class="experience-heading reveal">
+        <div>
+          <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+          <h2>Explore the<br><em>spectrum.</em></h2>
+        </div>
+        <p>
+          Sebuah pengalaman untuk mengenali pola persepsi warna,
+          memahami perbedaan, dan melihat warna dari perspektif baru.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+
+        <a href="tes.html" class="experience-card card-one reveal">
+          <div class="card-top">
+            <span>01 — COLOR SCREENING</span>
+            <span class="card-icon">↗</span>
+          </div>
+          <div class="card-visual plate-visual">
+            <div class="plate plate-back"></div>
+            <div class="plate plate-front"><span>12</span></div>
+            <span class="visual-note">CAN YOU SEE IT?</span>
+          </div>
+          <div class="card-content">
+            <span class="card-category">VISUAL RECOGNITION</span>
+            <h3>Tes Ishihara</h3>
+            <p>
+              Enam plate titik berwarna, dengan analisis jawaban dan waktu respons.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>01 / 03</span><span>EXPLORE ↗</span>
+          </div>
+        </a>
+
+        <a href="hue.html" class="experience-card card-two reveal delay-3">
+
+          <div class="card-top">
+            <span>02 — COLOR DISCRIMINATION</span>
+            <span class="card-icon">↗</span>
+
+
+          </div>
+          <div class="card-visual spectrum-visual">
+            <div class="spectrum-label">HUE / SPECTRUM</div>
+            <div class="spectrum-bars">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="spectrum-bottom">
+              <span>WARM</span><span>COOL</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">EXPERIMENTAL</span>
+            <h3>Hue Arrangement</h3>
+            <p>
+              Susun deret warna menurut hue. Eksperimental, bukan tes klinis.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>02 / 03</span><span>EXPLORE ↗</span>
+          </div>
+        </a>
+
+        <a href="dashboard.html" class="experience-card card-three reveal delay-5">
+
+          <div class="card-top">
+            <span>03 — RESPONSE ANALYSIS</span>
+            <span class="card-icon">↗</span>
+          </div>
+          <div class="card-visual analysis-visual">
+            <div class="analysis-orbit orbit-one"></div>
+            <div class="analysis-orbit orbit-two"></div>
+            <div class="analysis-center">DATA<br><span>INSIGHT</span></div>
+            <div class="analysis-point point-one"></div>
+            <div class="analysis-point point-two"></div>
+            <div class="analysis-point point-three"></div>
+            <div class="analysis-point point-four"></div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">INTELLIGENT ANALYSIS</span>
+            <h3>Dashboard &amp; evaluasi</h3>
+            <p>
+              Grafik jawaban dan status model KNN, SVM, Random Forest dari data berlabel.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>03 / 03</span><span>EXPLORE ↗</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="tools-strip reveal">
+        <a class="tool-link" href="edukasi.html#simulator"><b>Simulasi buta warna</b><span>Bandingkan gambar normal dan simulasi dengan pembatas geser.</span></a>
+        <a class="tool-link" href="alat-warna.html"><b>Color picker &amp; pembanding</b><span>Nilai RGB, CIELAB, dan ΔE, plus apakah dua warna menjadi mirip.</span></a>
+        <a class="tool-link" href="cv-lab.html"><b>CV Lab</b><span>Lihat bagaimana sistem memisahkan angka dari latar pada tiap plate.</span></a>
+      </div>
+
+      <p class="experience-note reveal">
+        *Aktivitas skrining dan eksplorasi dikembangkan sebagai media edukatif,
+        bukan pengganti pemeriksaan klinis.
+      </p>
+    </section>
+
+    <!-- STATEMENT -->
+    <section class="statement-section">
+      <div class="statement-glow"></div>
+      <div class="statement-content reveal">
+        <span class="eyebrow">A WORLD OF DIFFERENT PERSPECTIVES</span>
+        <h2>Color is everywhere.<br><em>Perception is personal.</em></h2>
+        <p>
+          Karena memahami warna bukan hanya tentang apa yang terlihat,
+          tetapi juga bagaimana kita mempersepsikannya.
+        </p>
+        <span class="statement-star">✳</span>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY -->
+    <section class="section technology-section" id="technology">
+      <div class="section-top reveal">
+        <span class="section-label">03 / THE TECHNOLOGY</span>
+        <span class="section-index">BEHIND THE EXPERIENCE</span>
+      </div>
+
+      <div class="technology-heading reveal">
+        <p class="eyebrow">SCIENCE MEETS PERCEPTION</p>
+        <h2>Powered by<br><em>intelligent vision.</em></h2>
+      </div>
+
+      <div class="technology-grid">
+        <div class="technology-card reveal">
+          <div class="technology-icon icon-cv">CV<span>+</span></div>
+          <div>
+            <span class="card-category">01 / COMPUTER VISION</span>
+            <h3>Melihat karakteristik warna.</h3>
+            <p>
+              OpenCV dan NumPy memisahkan titik stimulus, memperkirakan
+              angka tersembunyi tanpa label, dan mengukur kontrasnya di
+              CIELAB, termasuk pada simulasi buta warna.
+            </p>
+          </div>
+          <span class="technology-number">01</span>
+        </div>
+
+        <div class="technology-card reveal">
+          <div class="technology-icon icon-ml">ML<span>✳</span></div>
+          <div>
+            <span class="card-category">02 / MACHINE LEARNING</span>
+            <h3>Memahami pola respons.</h3>
+            <p>
+              KNN, SVM, dan Random Forest dibandingkan dengan validasi
+              per peserta, hanya bila ada data berlabel dari pemeriksaan
+              independen. Jika belum cukup, tidak ada akurasi yang dikarang.
+            </p>
+          </div>
+          <span class="technology-number">02</span>
+        </div>
+
+        <div class="technology-card reveal">
+          <div class="technology-icon icon-web">W<span>.</span></div>
+          <div>
+            <span class="card-category">03 / WEB EXPERIENCE</span>
+            <h3>Semua dalam satu pengalaman.</h3>
+            <p>
+              Antarmuka website menyajikan aktivitas interaktif,
+              informasi hasil skrining, dan visualisasi data
+              dalam pengalaman yang mudah diakses.
+            </p>
+          </div>
+          <span class="technology-number">03</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="start-section" id="start">
+      <div class="start-glow"></div>
+      <div class="start-content reveal">
+        <span class="eyebrow">
+          <span class="status-dot"></span>
+          YOUR COLOR JOURNEY BEGINS
+        </span>
+        <h2>Ready to see<br><em>your colors?</em></h2>
+        <p>
+          Mulai perjalanan untuk mengeksplorasi persepsi warnamu
+          bersama VisionColor.
+        </p>
+        <a class="button button-light" href="tes.html">
+          Mulai tes <span>↗</span>
+        </a>
+        <small>
+          Hasil skrining bersifat edukatif dan tidak dapat digunakan
+          sebagai diagnosis medis.
+        </small>
+      </div>
+      <div class="start-decoration decoration-one"></div>
+      <div class="start-decoration decoration-two"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="section-top reveal">
+        <span class="section-label">04 / NEED TO KNOW</span>
+        <span class="section-index">QUESTIONS & ANSWERS</span>
+      </div>
+
+      <div class="faq-layout">
+        <div class="faq-heading reveal">
+          <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+          <h2>Curious<br>about <em>colors?</em></h2>
+          <p>Temukan jawaban dari beberapa pertanyaan seputar VisionColor.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details>
+            <summary><span>01</span> Apa itu VisionColor? <b>+</b></summary>
+            <p>
+              VisionColor adalah platform skrining persepsi warna berbasis
+              website yang membantu pengguna mengeksplorasi pola respons
+              terhadap stimulus warna.
+            </p>
+          </details>
+
+          <details>
+            <summary><span>02</span> Apakah VisionColor mendiagnosis buta warna? <b>+</b></summary>
+            <p>
+              Tidak. VisionColor merupakan media skrining dan edukasi,
+              bukan alat diagnosis medis. Pemeriksaan lebih lanjut
+              perlu dilakukan oleh tenaga kesehatan yang kompeten.
+            </p>
+          </details>
+
+          <details>
+            <summary><span>03</span> Bagaimana cara kerja sistemnya? <b>+</b></summary>
+            <p>
+              Pengguna merespons stimulus warna. Sistem kemudian
+              mengolah karakteristik visual dan pola jawaban untuk
+              menyajikan informasi hasil skrining.
+            </p>
+          </details>
+
+          <details>
+            <summary><span>04</span> Apakah hasilnya selalu akurat? <b>+</b></summary>
+            <p>
+              Hasil dapat dipengaruhi kualitas layar, tingkat kecerahan,
+              pencahayaan, dan kondisi pengguna. Hasilnya tidak
+              menggantikan pemeriksaan profesional.
+            </p>
+          </details>
+
+          <details>
+            <summary><span>05</span> Apakah harus membuat akun? <b>+</b></summary>
+            <p>
+              Tidak. VisionColor dirancang agar pengguna dapat
+              mengeksplorasi pengalaman skrining tanpa harus
+              membuat akun.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <a href="#home" class="brand footer-brand">
+        <span class="brand-symbol">V</span>
+        <span>vision<span class="brand-light">color</span><sup>®</sup></span>
+      </a>
+      <p>SEE BEYOND WHAT YOU SEE.</p>
+      <a href="#home" class="back-top">BACK TO TOP ↑</a>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 VISIONCOLOR. ALL RIGHTS RESERVED.</span>
+      <span>BUILT TO EXPLORE PERCEPTION.</span>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+</body>
+</html>

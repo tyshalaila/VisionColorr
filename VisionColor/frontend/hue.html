@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hue Arrangement — VisionColor</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body data-layout="inner" data-page="hue" id="top">
+  <main class="page-main" id="main">
+    <header class="page-head">
+      <span class="badge warn">Eksperimental</span>
+      <h1 class="page-title">Hue <span class="accent">Arrangement</span></h1>
+      <p class="page-lead">Susun 15 warna dari yang paling dekat ke warna acuan sampai deret hue yang berurutan. Ini eksplorasi gradasi, bukan tes klinis.</p>
+      <div class="note" style="margin-top:20px"><strong>Mengapa eksperimental.</strong> Farnsworth D-15 dan FM-100 memakai topi warna Munsell fisik di bawah cahaya terstandar, dan HRR memakai plate berlisensi. Materi itu tidak tersedia di proyek ini, jadi deret warna dibuat sendiri di CIELAB (kecerahan dan kroma tetap) di layar yang tidak terkalibrasi.</div>
+    </header>
+    <section class="panel">
+      <h3>Susun urutannya</h3>
+      <p class="panel-sub">Klik satu warna lalu klik warna lain untuk menukar posisi, atau seret. Dengan keyboard: pilih dengan Enter, geser dengan tanda panah. Warna pertama adalah acuan dan tidak bisa dipindah.</p>
+      <div class="caps-label" style="margin-top:18px">Urutanmu</div>
+      <div class="caps" id="caps" role="list"></div>
+      <div class="btn-row" style="margin-top:34px"><button class="button button-primary" id="check">Periksa urutan <span>↗</span></button><button class="button button-ghost" id="shuffle">Acak ulang</button></div>
+    </section>
+    <section id="result" class="block" hidden></section>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/hue.js"></script>
+</body>
+</html>

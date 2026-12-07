@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — VisionColor</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body data-layout="inner" data-page="dashboard" id="top">
+  <main class="page-main" id="main">
+    <header class="page-head">
+      <span class="badge muted">Data jawaban · tanpa label klinis</span>
+      <h1 class="page-title">Dashboard <span class="accent">analisis</span></h1>
+      <p class="page-lead">Ringkasan jawaban peserta, performa tiap plate, dan status evaluasi Machine Learning. Semua angka dibaca langsung dari database.</p>
+    </header>
+    <div class="note" id="dataNotice" style="margin-bottom:26px"></div>
+    <div class="grid g4" id="kpis"></div>
+
+    <div class="grid g2 block">
+      <section class="panel"><h3>Distribusi skor</h3><p class="panel-sub">Jumlah tes menurut jawaban yang sesuai kunci.</p><div class="chart-box"><canvas id="cScore"></canvas></div></section>
+      <section class="panel"><h3>Kesesuaian jawaban per plate</h3><p class="panel-sub">Proporsi jawaban sesuai kunci.</p><div class="chart-box"><canvas id="cPlate"></canvas></div></section>
+      <section class="panel"><h3>Kategori hasil</h3><p class="panel-sub">Berdasarkan ambang heuristik yang belum divalidasi.</p><div class="chart-box"><canvas id="cCat"></canvas></div></section>
+      <section class="panel"><h3>Tes per hari</h3><p class="panel-sub">Tanggal UTC saat jawaban disimpan.</p><div class="chart-box"><canvas id="cTime"></canvas></div></section>
+    </div>
+
+    <section class="panel block"><h3>Plate: jawaban peserta dan sifat gambar</h3>
+      <p class="panel-sub">Kolom kanan berasal dari analisis Computer Vision pada gambar, terpisah dari jawaban peserta.</p>
+      <div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>Plate</th><th class="num">n</th><th class="num">Sesuai</th><th class="num">Waktu rata-rata</th><th>Kekuatan skrining</th><th class="num">ΔE00 figure–ground</th></tr></thead><tbody id="plateRows"></tbody></table></div></section>
+
+    <h2 class="block-title block">Machine Learning: KNN, SVM, Random Forest</h2>
+    <p class="block-lead">Model hanya dilatih pada peserta yang punya label dari pemeriksaan independen. Jika datanya belum cukup, tidak ada akurasi yang ditampilkan.</p>
+    <div id="mlBox" class="grid g2" style="margin-top:22px"></div>
+
+    <details class="qa block" id="adminBox"><summary>Panel peneliti: beri label referensi &amp; latih model</summary>
+      <p>Label harus berasal dari pemeriksaan independen (dokter mata, anomaloskop, Ishihara 38 plate oleh pemeriksa). Jangan memakai skor website ini sebagai label.</p>
+      <div class="grid g3" style="margin-top:14px"><div class="field"><label for="akey">Kunci admin</label><input class="input" id="akey" type="password" autocomplete="off"></div>
+        <div class="field" style="align-self:end"><button class="button button-ghost button-sm" id="aload">Muat peserta</button></div></div>
+      <div class="table-wrap" style="margin-top:14px"><table class="table"><thead><tr><th>Peserta</th><th class="num">Tes</th><th>Label saat ini</th><th>Label baru</th><th>Sumber pemeriksaan</th><th></th></tr></thead><tbody id="arows"></tbody></table></div>
+      <div class="btn-row" style="margin-top:16px"><button class="button button-burgundy button-sm" id="atrain">Latih &amp; evaluasi model</button></div>
+      <p class="panel-sub" id="astatus" role="status" style="margin-top:10px"></p></details>
+  </main>
+  <script src="assets/vendor/chart.umd.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
