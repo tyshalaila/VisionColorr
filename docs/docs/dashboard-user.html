@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Saya | VisionColor</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="dashboard-user.css">
+</head>
+
+<body data-layout="inner" data-page="dashboard">
+
+  <main id="main" class="page-main">
+
+    <header class="page-head">
+      <p class="eyebrow">AREA PESERTA</p>
+
+      <h1 class="page-title">
+        Dashboard <span class="accent">Saya</span>
+      </h1>
+
+      <p class="page-lead">
+        Lihat riwayat tes persepsi warna yang pernah kamu kerjakan
+        melalui VisionColor.
+      </p>
+    </header>
+
+    <div class="note info dashboard-notice">
+      Hasil VisionColor bersifat edukatif dan bukan diagnosis klinis.
+      Riwayat ini menampilkan data dari browser yang sedang digunakan.
+    </div>
+
+    <section class="block">
+      <div class="grid g3">
+
+        <article class="panel dashboard-stat">
+          <div class="kpi">
+            <b id="totalIshihara">—</b>
+            <span>Total Tes Ishihara</span>
+          </div>
+        </article>
+
+        <article class="panel dashboard-stat">
+          <div class="kpi">
+            <b id="lastTest">—</b>
+            <span>Tes Terakhir</span>
+          </div>
+        </article>
+
+        <article class="panel dashboard-stat">
+          <div class="kpi">
+            <b id="totalHue">—</b>
+            <span>Tes Hue Arrangement</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="block-title">Riwayat Tes Ishihara</h2>
+      <p class="block-lead">
+        Hasil tes yang tersimpan pada browser ini.
+      </p>
+
+      <div id="ishiharaHistory" class="dashboard-history">
+        <div class="state">Memuat riwayat tes...</div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="block-title">Riwayat Hue Arrangement</h2>
+      <p class="block-lead">
+        Riwayat penyusunan warna yang bersifat eksperimental.
+      </p>
+
+      <div id="hueHistory" class="dashboard-history">
+        <div class="state">Memuat riwayat tes...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/dashboard-user.js"></script>
+
+</body>
+</html>
