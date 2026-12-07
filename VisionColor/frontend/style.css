@@ -5509,3 +5509,219 @@ a.button {
         transition: none;
     }
 }
+/* =========================================================
+   POLES AREA BAWAH HERO (CTA + 01/02/03 + CAPTION BAWAH)
+   ========================================================= */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.button-primary {
+  min-height: 52px;
+  padding: 0 24px;
+  gap: 18px;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(132, 92, 204, 0.28);
+}
+
+.text-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: #7b4f8c;
+  gap: 8px;
+}
+
+.text-link span {
+  color: #d96b9d;
+  font-size: 16px;
+}
+
+
+/* =====================================================
+   VISIONCOLOR — HERO STEP FLOW
+   ===================================================== */
+
+.hero .hero-meta {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+
+  width: 100% !important;
+  max-width: 920px !important;
+  margin: 36px 0 0 !important;
+  padding: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Kartu */
+.hero .hero-meta .meta-item {
+  position: relative !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+
+  min-width: 0 !important;
+  min-height: 140px !important;
+  padding: 25px 26px !important;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #fbf7ff 100%
+  ) !important;
+
+  border: 1px solid rgba(166, 124, 207, 0.25) !important;
+  border-radius: 22px !important;
+
+  box-shadow:
+    0 10px 30px rgba(91, 54, 130, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+
+  overflow: hidden !important;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease !important;
+}
+
+/* Garis aksen atas */
+.hero .hero-meta .meta-item::before {
+  content: "" !important;
+
+  position: absolute !important;
+  top: 0 !important;
+  left: 24px !important;
+  right: 24px !important;
+
+  height: 2px !important;
+
+  background: linear-gradient(
+    90deg,
+    #f0a1ca,
+    #a88be5
+  ) !important;
+}
+
+.hero .hero-meta .meta-item:nth-child(2)::before {
+  background: linear-gradient(
+    90deg,
+    #a88be5,
+    #d99bc9
+  ) !important;
+}
+
+.hero .hero-meta .meta-item:nth-child(3)::before {
+  background: linear-gradient(
+    90deg,
+    #8acbdb,
+    #a88be5
+  ) !important;
+}
+
+/* Hover */
+.hero .hero-meta .meta-item:hover {
+  transform: translateY(-5px) !important;
+
+  border-color: rgba(157, 118, 242, 0.5) !important;
+
+  box-shadow:
+    0 18px 38px rgba(91, 54, 130, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+/* 01 / 02 / 03 */
+.hero .hero-meta .meta-number {
+  display: block !important;
+
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+
+  color: #c16ba5 !important;
+
+  font-family: var(--display) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1 !important;
+}
+
+.hero .hero-meta .meta-item:nth-child(2) .meta-number {
+  color: #8b6bd1 !important;
+}
+
+.hero .hero-meta .meta-item:nth-child(3) .meta-number {
+  color: #579db5 !important;
+}
+
+/* Explore / Discover / Understand */
+.hero .hero-meta .meta-item > span:nth-child(2) {
+  display: block !important;
+  width: 100% !important;
+
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+
+  color: #30203e !important;
+
+  font-family: var(--display) !important;
+  font-size: 24px !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.045em !important;
+  line-height: 1.15 !important;
+}
+
+/* Deskripsi */
+.hero .hero-meta .meta-item > span:nth-child(3) {
+  display: block !important;
+  width: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: #75627f !important;
+
+  font-family: var(--body) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5 !important;
+}
+
+/* Hilangkan garis lama */
+.hero .hero-meta .meta-line {
+  display: none !important;
+}
+
+/* Tablet dan HP */
+@media (max-width: 900px) {
+  .hero .hero-meta {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    margin-top: 28px !important;
+  }
+
+  .hero .hero-meta .meta-item {
+    min-height: 0 !important;
+    padding: 21px 23px !important;
+  }
+
+  .hero .hero-meta .meta-item > span:nth-child(2) {
+    font-size: 22px !important;
+  }
+}
