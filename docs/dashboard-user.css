@@ -1,0 +1,87 @@
+
+/* Dashboard Saya — styling khusus halaman peserta */
+
+body[data-page="dashboard"] .dashboard-notice {
+  margin-top: 28px;
+}
+
+body[data-page="dashboard"] .dashboard-stat {
+  min-height: 145px;
+  display: flex;
+  align-items: center;
+}
+
+body[data-page="dashboard"] .dashboard-stat .kpi {
+  width: 100%;
+}
+
+body[data-page="dashboard"] #lastTest {
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="dashboard"] .dashboard-history {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+body[data-page="dashboard"] .history-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 50px rgba(95, 60, 91, .06);
+}
+
+body[data-page="dashboard"] .history-card h3 {
+  font-family: var(--display);
+  font-size: 18px;
+  color: #49344f;
+  margin: 0 0 8px;
+}
+
+body[data-page="dashboard"] .history-card p {
+  color: #7b6a80;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+body[data-page="dashboard"] .history-result {
+  display: grid;
+  gap: 6px;
+  text-align: right;
+}
+
+body[data-page="dashboard"] .history-result strong {
+  color: var(--burgundy);
+  font-family: var(--display);
+  font-size: 22px;
+}
+
+body[data-page="dashboard"] .history-result span {
+  color: #7b6a80;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  body[data-page="dashboard"] .history-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  body[data-page="dashboard"] .history-result {
+    text-align: left;
+  }
+}
